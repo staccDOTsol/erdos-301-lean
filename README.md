@@ -8,36 +8,42 @@ Standalone zero-Mathlib Lean 4.37.1 formalization of Erdos Problem #301:
 > distinct `a, b_1, ..., b_k` in `A` (`k >= 2`) satisfying
 > `1/a = 1/b_1 + ... + 1/b_k`.
 
-All six files compile cleanly with `lean -DautoImplicit=false <file>.lean`
+All seven files compile cleanly with `lean -DautoImplicit=false <file>.lean`
 using zero imports, zero Mathlib, zero `sorry`, and zero `native_decide`.
 
-## Best Formalized Bound: `1235/1488 = 0.8299731... < 83/100` (`Erdos301Box542.lean`, 3,329 lines)
+## Best Formalized Bound: `1543/1872 = 0.8242521... < 33/40 = 0.825` (`Erdos301Box4322.lean`, 3,872 lines)
 
-Uses the 40-element multiplicative box
-`Box 5x4x2 = {2^i * 3^j * 5^k : 0 <= i < 5, 0 <= j < 4, 0 <= k < 2}` (max 1,080),
-density `9/31`, and 23 kernel-verified compositional DPLL hitting-set
-certificates (`omit >= 1..23` at `e = 6, 12, 15, 20, 30, 36, 40, 45, 48, 60, 80, 90, 108, 120, 144, 180, 216, 240, 270, 360, 540, 720, 1080`;
-202,638 total nodes split into 825 O(1) compositional chunks,
-**zero `set_option` overrides**, **zero warnings**, 904 theorems, `sum 1/e = 253/432`),
+Uses the first 4-prime (`{2, 3, 5, 7}`) 48-element multiplicative box
+`Box 4x3x2x2 = {2^i * 3^j * 5^k * 7^l : 0 <= i < 4, 0 <= j < 3, 0 <= k < 2, 0 <= l < 2}` (max 2,520),
+density `7/26`, and 21 kernel-verified compositional DPLL hitting-set
+certificates (`omit >= 1..21` at `e = 6, 12, 15, 20, 28, 30, 35, 36, 40, 45, 56, 60, 72, 84, 90, 105, 120, 126, 168, 180, 210`;
+77,179 total nodes split into 772 O(1) compositional chunks,
+**zero `set_option` overrides**, **zero warnings**, 852 theorems, `sum 1/e = 47/72`),
 yielding:
 
-`1 - (9/31) * (253/432) = 1235/1488 = 0.8299731183...`
+`1 - (7/26) * (47/72) = 1543/1872 = 0.8242521368...`
 
-This strictly beats `83/100` (`1235 * 100 = 123,500 < 123,504 = 83 * 1488`),
-`292/351`, `0.832`, `2047/2457`, `5/6`, `2021/2418`, `163/195`, `983/1170`,
-`16/19`, `232/273`, `17/20`, and `25/28`.
+This strictly beats `33/40 = 0.825` (`61,720 < 61,776`),
+`1235/1488` (`0.8299731`, improved by `0.00572`),
+`83/100`, `292/351`, `0.832`, `2047/2457`, `5/6`, `2021/2418`, `163/195`,
+`983/1170`, `16/19`, `232/273`, `17/20`, and `25/28`.
 
 | Theorem | Statement | Axioms |
 | --- | --- | --- |
-| `Erdos301Box542.cert_540_ok` | Kernel compositional check on `Box 5x4x2 cap {1..540}` (`omit >= 21`). | `[propext]` |
-| `Erdos301Box542.cert_720_ok` | Kernel compositional check on `Box 5x4x2 cap {1..720}` (`omit >= 22`). | `[propext]` |
-| `Erdos301Box542.cert_1080_ok` | Kernel compositional check on `Box 5x4x2 cap {1..1080}` (`omit >= 23`). | `[propext]` |
-| `Erdos301Box542.erdos301_master_bound` | Effective finite-`(U, V, W)` bound from disjoint `Box 5x4x2` blocks and 23 DPLL certificates. | `[propext, Classical.choice, Quot.sound]` |
-| `Erdos301Box542.erdos301_upper_lt_83_100` | For all `N` and valid `A` in `{1..N}`, `100 * A.length <= 83 * N + C`. | `[propext, Classical.choice, Quot.sound]` |
-| `Erdos301Box542.erdos301_upper_bound_1235_1488` | For all `epsNum, epsDen > 0`, `1488 * epsDen * A.length <= (1235 * epsDen + 1488 * epsNum) * N + C`. | `[propext, Classical.choice, Quot.sound]` |
+| `Erdos301Box4322.cert_168_ok` | Kernel compositional check on `Box 4x3x2x2 cap {1..168}` (`omit >= 19`). | `[propext]` |
+| `Erdos301Box4322.cert_180_ok` | Kernel compositional check on `Box 4x3x2x2 cap {1..180}` (`omit >= 20`). | `[propext]` |
+| `Erdos301Box4322.cert_210_ok` | Kernel compositional check on `Box 4x3x2x2 cap {1..210}` (`omit >= 21`). | `[propext]` |
+| `Erdos301Box4322.erdos301_master_bound` | Effective finite-`(U, V, W, T)` bound from disjoint `Box 4x3x2x2` blocks and 21 DPLL certificates. | `[propext, Classical.choice, Quot.sound]` |
+| `Erdos301Box4322.erdos301_upper_lt_33_40` | For all `N` and valid `A` in `{1..N}`, `40 * A.length <= 33 * N + C`. | `[propext, Classical.choice, Quot.sound]` |
+| `Erdos301Box4322.erdos301_upper_bound_1543_1872` | For all `epsNum, epsDen > 0`, `1872 * epsDen * A.length <= (1543 * epsDen + 1872 * epsNum) * N + C`. | `[propext, Classical.choice, Quot.sound]` |
 
 ## Earlier Formalized Bounds
 
+- **`1235/1488 = 0.8299731... < 83/100` (`Erdos301Box542.lean`, 3,329 lines):**
+  40-element `Box 5x4x2` (max 1,080), density `9/31`, 23 compositional O(1)
+  DPLL certificates (202,638 nodes, 825 chunks, `sum 1/e = 253/432`).
+  Proves `cert_540_ok`, `cert_720_ok`, `cert_1080_ok` (`[propext]`),
+  `erdos301_upper_lt_83_100`, and `erdos301_upper_bound_1235_1488`.
 - **`292/351 = 0.8319088... < 0.832` (`Erdos301Box632Full.lean`, 2,231 lines):**
   Full 36-element `Box 6x3x2` (max 1,440), density `80/273`, 21 compositional
   O(1) DPLL certificates (92,168 nodes, 279 chunk `def`s, `sum 1/e = 413/720`).
@@ -65,12 +71,13 @@ This strictly beats `83/100` (`1235 * 100 = 123,500 < 123,504 = 83 * 1488`),
 
 ## Prior Art
 
-`1235/1488 (~0.8299731)` strictly improves `292/351 (~0.8319088)`,
-`2047/2457 (~0.8331298)`, `5/6 (~0.8333333)`, `2021/2418 (~0.8358147)`,
-`983/1170 (~0.8402)`, `232/273 (~0.8498)`, Wouter van Doorn's elementary bound
-`25/28 (~0.8929)`, the `17/20 (0.85)` benchmark (`FC#11078`), and
-`hexagonmath.org`'s unformalized `(2^4, 3^3, 5^2)` bound `163/195 (~0.8358974)`.
-The full Erdos #301 question (`f(N) = (1/2 + o(1))N`) remains open.
+`1543/1872 (~0.8242521)` strictly improves `1235/1488 (~0.8299731)`,
+`292/351 (~0.8319088)`, `2047/2457 (~0.8331298)`, `5/6 (~0.8333333)`,
+`2021/2418 (~0.8358147)`, `983/1170 (~0.8402)`, `232/273 (~0.8498)`,
+Wouter van Doorn's elementary bound `25/28 (~0.8929)`, the `17/20 (0.85)`
+benchmark (`FC#11078`), and `hexagonmath.org`'s unformalized `(2^4, 3^3, 5^2)`
+bound `163/195 (~0.8358974)`. The full Erdos #301 question
+(`f(N) = (1/2 + o(1))N`) remains open.
 
 ## Verification
 
@@ -81,6 +88,7 @@ lean -DautoImplicit=false Erdos301Box532.lean
 lean -DautoImplicit=false Erdos301Box632.lean
 lean -DautoImplicit=false Erdos301Box632Full.lean
 lean -DautoImplicit=false Erdos301Box542.lean
+lean -DautoImplicit=false Erdos301Box4322.lean
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
