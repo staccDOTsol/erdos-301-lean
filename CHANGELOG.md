@@ -29,3 +29,4 @@
 ## 2026-12-29T09:38Z - Initial release `Erdos301.lean` (`232/273 = 0.8498168...`)
 
 - Commit `708a63f`: added `Erdos301.lean` (1,664 lines, 9 DPLL certs on `Box 3x3x2`, 1,374 total nodes) proving `erdos301_lower_half`, `erdos301_no_rep_gt_half`, `erdos301_only_two_term_gt_third`, `erdos301_two_term_param`, `cert_180_ok` (0 axioms), `erdos301_upper_lt_17_20`, and `erdos301_upper_bound_232_273`.
+- 2026-12-29: Added GitHub Sponsors banner (one-time or monthly) at top of `README.md` and `.github/FUNDING.yml` (no code/proof files modified).
