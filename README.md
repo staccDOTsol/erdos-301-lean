@@ -1,3 +1,5 @@
+> **Support independent research (one-time or monthly):** [Sponsor on GitHub Sponsors](https://github.com/sponsors/staccDOTsol)
+
 # erdos-301-lean
 
 Standalone zero-Mathlib Lean 4.37.1 formalization of Erdos Problem #301:
