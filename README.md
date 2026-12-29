@@ -41,8 +41,10 @@ upper-bound density:
 `1 - (30/91) * (41/90) = 1 - 41/273 = 232/273 = 0.8498168498...`
 
 This strictly improves both Wouter van Doorn's elementary bound `25/28`
-(`~0.8929`) and the `17/20` (`0.85`) benchmark. Note that the full Erdos #301
-question (`f(N) = (1/2 + o(1))N`) remains open.
+(`~0.8929`) and the `17/20` (`0.85`) benchmark (`FC#11078`). Note that
+`hexagonmath.org` lists an unformalized `(2^4, 3^3, 5^2)` bound of `163/195`
+(`~0.8359`), and the full Erdos #301 question (`f(N) = (1/2 + o(1))N`) remains
+open.
 
 ## Verification
 
