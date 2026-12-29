@@ -1,18 +1,22 @@
 # Changelog
 
+## 2026-12-29T15:18Z - Add `Erdos301Box632Full.lean` (`292/351 = 0.8319088... < 0.832`)
+
+- Added `Erdos301Box632Full.lean` (2,231 lines, 2,898,625 bytes, SHA256 `611dff6d643ff66063d0a8399f705835ac9c946e75561bd3bc86d81e2b61a287`): zero imports, zero Mathlib, zero `set_option`, zero `sorry`, zero `native_decide`, zero errors, zero warnings.
+- Compositional O(1) certificate proofs across all 21 cutoffs `e in {6,12,15,20,30,36,40,45,48,72,80,90,96,144,160,180,240,360,480,720,1440}` (92,168 total DPLL nodes, 279 chunk `def`s, 205 O(1) `checkCert_br_ok`/`checkCert_unit_ok` apply lemmas).
+- Proved `cert_480_ok`, `cert_720_ok`, `cert_1440_ok` (strictly `[propext]`) and 7 std-3 theorems including `erdos301_upper_lt_832_1000` (`1000 * A.length <= 832 * N + C`) and `erdos301_upper_bound_292_351` (`292/351 = 0.8319088319... < 0.832`).
+- Metric delta: asymptotic upper-bound density tightened from `2047/2457 (~0.8331298)` to `292/351 (~0.8319088)`.
+- Kept `Erdos301.lean`, `Erdos301Box432.lean`, `Erdos301Box532.lean`, `Erdos301Box632.lean`, and `LICENSE` byte-for-byte unchanged.
+- Updated `README.md` and `SHA256SUMS.txt`.
+- Verification: `lean -DautoImplicit=false Erdos301Box632Full.lean` (exit 0, 0 errors, 0 warnings, 0 `set_option`), independent double-`PASS` axiom audit, `shasum -a 256 -c SHA256SUMS.txt`.
+
 ## 2026-12-29T14:12Z - Add `Erdos301Box632.lean` (`2047/2457 = 0.8331298... < 5/6`)
 
-- Added `Erdos301Box632.lean` (1,653 lines, 1,045,836 bytes, SHA256 `30d64fdfff68746cb06bac3ad8ddef25785f1ab91c174b6d2af54ad0d52087ac`): zero imports, zero Mathlib, zero `sorry`, zero `native_decide`, zero errors, zero warnings.
-- Proved `cert_240_ok` (0 axioms, 9,092 nodes), `cert_360_ok` (0 axioms, 8,517 nodes; all 18 certs on 36-element `Box 6x3x2` totaling 33,565 nodes verified) and `7` std-3 theorems including `erdos301_upper_lt_5_6` (`6 * A.length <= 5 * N + C`) and `erdos301_upper_bound_2047_2457` (`2047/2457 = 0.8331298331... < 5/6 = 0.8333333333...`).
-- Metric delta: asymptotic upper-bound density tightened from `2021/2418 (~0.8358147)` to `2047/2457 (~0.8331298)`, breaking strictly below `5/6`.
-- Kept `Erdos301.lean`, `Erdos301Box432.lean`, `Erdos301Box532.lean`, and `LICENSE` byte-for-byte unchanged.
-- Updated `README.md` (noting minor stale docstring at `Erdos301Box632.lean` L1550) and `SHA256SUMS.txt`.
-- Verification: `lean -DautoImplicit=false Erdos301Box632.lean` (exit 0, 0 errors, 0 warnings), independent axiom audit, `shasum -a 256 -c SHA256SUMS.txt`.
+- Commit `ea2f77c`: added `Erdos301Box632.lean` (1,653 lines, 18 DPLL certs on `Box 6x3x2 cap {1..360}`, 33,565 total nodes) proving `cert_240_ok` (0 axioms), `cert_360_ok` (0 axioms), `erdos301_upper_lt_5_6`, and `erdos301_upper_bound_2047_2457`.
 
 ## 2026-12-29T13:57Z - Add `Erdos301Box532.lean` (`2021/2418 = 0.8358147... < 163/195`)
 
 - Commit `ba65189`: added `Erdos301Box532.lean` (1,647 lines, 17 DPLL certs on `Box 5x3x2`, 22,876 total nodes) proving `cert_720_ok` (0 axioms), `erdos301_upper_lt_163_195`, and `erdos301_upper_bound_2021_2418`.
-- Verification: exit 0, 0 errors, 0 warnings, `cert_720_ok` 0 axioms, 7 theorems std-3.
 
 ## 2026-12-29T09:44Z - Add `Erdos301Box432.lean` (`983/1170 = 0.8401709...`)
 
