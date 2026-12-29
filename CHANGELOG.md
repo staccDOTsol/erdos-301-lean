@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29T16:12Z - Add `Erdos301Box542.lean` (`1235/1488 = 0.8299731... < 83/100`)
+
+- Added `Erdos301Box542.lean` (3,329 lines, 6,558,877 bytes, SHA256 `3cc53dd556f7fdb1739e953ea9d9f850523eb0506c493d923c55b23fd129e726`): zero imports, zero Mathlib, zero `set_option`, zero `sorry`, zero `native_decide`, zero errors, zero warnings.
+- Compositional O(1) certificate proofs across all 23 cutoffs `e in {6,12,15,20,30,36,40,45,48,60,80,90,108,120,144,180,216,240,270,360,540,720,1080}` on the 40-element box `Box 5x4x2` (202,638 total DPLL nodes, 825 chunks, 904 theorems, `sum 1/e = 253/432`).
+- Proved `cert_540_ok`, `cert_720_ok`, `cert_1080_ok` (strictly `[propext]`) and 7 std-3 theorems including `erdos301_upper_lt_83_100` (`100 * A.length <= 83 * N + C`) and `erdos301_upper_bound_1235_1488` (`1235/1488 = 0.8299731183... < 83/100`).
+- Metric delta: asymptotic upper-bound density tightened from `292/351 (~0.8319088)` to `1235/1488 (~0.8299731)`.
+- Kept `Erdos301.lean`, `Erdos301Box432.lean`, `Erdos301Box532.lean`, `Erdos301Box632.lean`, `Erdos301Box632Full.lean`, `.github/FUNDING.yml`, and `LICENSE` byte-for-byte unchanged.
+- Updated `README.md` (preserving Line-1 GitHub Sponsors banner) and `SHA256SUMS.txt`.
+- Verification: `lean -DautoImplicit=false Erdos301Box542.lean` (exit 0, 0 errors, 0 warnings, 0 `set_option`), independent double-`PASS` axiom audit, `shasum -a 256 -c SHA256SUMS.txt`.
+
 ## 2026-12-29T15:18Z - Add `Erdos301Box632Full.lean` (`292/351 = 0.8319088... < 0.832`)
 
 - Added `Erdos301Box632Full.lean` (2,231 lines, 2,898,625 bytes, SHA256 `611dff6d643ff66063d0a8399f705835ac9c946e75561bd3bc86d81e2b61a287`): zero imports, zero Mathlib, zero `set_option`, zero `sorry`, zero `native_decide`, zero errors, zero warnings.
