@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-30 - Hybrid upper bound below 4/5
+
+- Added `Erdos301Hybrid.lean` with a kernel-checked mask verifier, 55 local
+  thresholds, two levels of grouping and an explicit finite counting bound.
+- Proved `f(N) ≤ (5259982017923633209 / 6586838092800000000) N + 1537`.
+  The coefficient is approximately 0.7985594824. A separate estimate proves
+  `5 f(N) < 4 N` for every `N ≥ 450099`.
+- Checked the standalone file with Lean 4.37.1 and `-DautoImplicit=false`.
+  The four final bounds depend exactly on `[propext, Classical.choice, Quot.sound]`.
+- Refreshed the README and checksums. All earlier Lean files are unchanged.
+
 ## 2026-12-29T16:40Z - Add `Erdos301Box4322.lean` (`1543/1872 = 0.8242521... < 33/40 = 0.825`)
 
 - Added `Erdos301Box4322.lean` (3,872 lines, 2,718,035 bytes, SHA256 `437bff8aafcb17216aafc0ebb4d2ad991ccf656eaea5107958e2172e6a3527c3`): first 4-prime (`{2, 3, 5, 7}`) box `Box 4x3x2x2` (48 elements, density `7/26`), zero imports, zero Mathlib, zero `set_option`, zero `sorry`, zero `native_decide`, zero errors, zero warnings.

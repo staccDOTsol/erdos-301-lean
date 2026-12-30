@@ -8,10 +8,44 @@ Standalone zero-Mathlib Lean 4.37.1 formalization of Erdos Problem #301:
 > distinct `a, b_1, ..., b_k` in `A` (`k >= 2`) satisfying
 > `1/a = 1/b_1 + ... + 1/b_k`.
 
-All seven files compile cleanly with `lean -DautoImplicit=false <file>.lean`
-using zero imports, zero Mathlib, zero `sorry`, and zero `native_decide`.
+All eight files are standalone Lean 4 proofs with no imports, Mathlib,
+`sorry`, or `native_decide`. See the verification commands below.
 
-## Best Formalized Bound: `1543/1872 = 0.8242521... < 33/40 = 0.825` (`Erdos301Box4322.lean`, 3,872 lines)
+## Hybrid upper bound below 4/5
+
+[Erdos301Hybrid.lean](Erdos301Hybrid.lean) proves for every N
+
+```text
+f(N) ≤ (5259982017923633209 / 6586838092800000000) N + 1537
+     ≈ 0.79855948238249 N + 1537
+```
+
+The coefficient improves both the earlier `1543/1872` here and the
+`7681/9360` coefficient of the larger local 4×3×2×2 calculation.
+The theorem uses integer arithmetic throughout. The decimal is rounded.
+
+| Theorem in `Erdos301Hybrid` | Consequence |
+| --- | --- |
+| `erdos301_hybrid_bound` | The exact bound above for every valid list |
+| `erdos301_upper_111_139` | `139 f(N) ≤ 111 N + 213643` |
+| `erdos301_upper_four_fifths` | `5 f(N) ≤ 4 N + 1341` |
+| `erdos301_strict_four_fifths` | `5 f(N) < 4 N` for `N ≥ 450099` |
+
+A mask records which divisors a reciprocal identity touches. Lean checks
+the identities, then checks that enough divisors must be absent in each
+prefix. The 48 divisors of 2520 give 29 thresholds. The 49 divisors of
+151200 up to 140 give another 26. Grouping four tiles lets the proof use
+the latter thresholds early and switch to separate tiles later. The
+combined packing has 1,680 distinct elements and 1,015 thresholds counted
+with multiplicity. Only dilations coprime to 210 are used.
+
+Use the serial command in the verification section for this file. Disabling
+asynchronous elaboration limits worker growth across the certificate
+dependencies. The command also prints the axiom audit. The four bounds
+depend exactly on
+`[propext, Classical.choice, Quot.sound]`.
+
+## Previous four-prime bound `1543/1872 = 0.8242521... < 33/40 = 0.825` (`Erdos301Box4322.lean`, 3,872 lines)
 
 Uses the first 4-prime (`{2, 3, 5, 7}`) 48-element multiplicative box
 `Box 4x3x2x2 = {2^i * 3^j * 5^k * 7^l : 0 <= i < 4, 0 <= j < 3, 0 <= k < 2, 0 <= l < 2}` (max 2,520),
@@ -89,6 +123,7 @@ lean -DautoImplicit=false Erdos301Box632.lean
 lean -DautoImplicit=false Erdos301Box632Full.lean
 lean -DautoImplicit=false Erdos301Box542.lean
 lean -DautoImplicit=false Erdos301Box4322.lean
+lean -j1 -DElab.async=false -DautoImplicit=false Erdos301Hybrid.lean
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
