@@ -8,7 +8,7 @@ Standalone zero-Mathlib Lean 4.37.1 formalization of Erdos Problem #301:
 > distinct `a, b_1, ..., b_k` in `A` (`k >= 2`) satisfying
 > `1/a = 1/b_1 + ... + 1/b_k`.
 
-All eight files are standalone Lean 4 proofs with no imports, Mathlib,
+All nine files are standalone Lean 4 proofs with no imports, Mathlib,
 `sorry`, or `native_decide`. See the verification commands below.
 
 ## Hybrid upper bound below 4/5
@@ -44,6 +44,16 @@ asynchronous elaboration limits worker growth across the certificate
 dependencies. The command also prints the axiom audit. The four bounds
 depend exactly on
 `[propext, Classical.choice, Quot.sound]`.
+
+## Previous four-prime bound `7681/9360 = 0.8206197... < 821/1000` (`Erdos301Box4322Full.lean`, 10,630 lines)
+
+Extends `Box 4x3x2x2` (`{2, 3, 5, 7}`, density `7/26`) to `<= 360` with 25
+kernel-verified compositional DPLL hitting-set certificates (`omit >= 1..25`,
+391,035 total nodes split into 3,388 O(1) chunks, zero `set_option`, zero
+warnings, 3,472 theorems, `sum 1/e = 1679/2520`), proving
+`cert_252_ok`, `cert_280_ok`, `cert_315_ok`, `cert_360_ok` (`[propext]`),
+`erdos301_upper_lt_821_1000`, and `erdos301_upper_bound_7681_9360`
+(`7681/9360 = 0.8206196581... < 821/1000`, std-3 axioms).
 
 ## Previous four-prime bound `1543/1872 = 0.8242521... < 33/40 = 0.825` (`Erdos301Box4322.lean`, 3,872 lines)
 
@@ -109,8 +119,9 @@ This strictly beats `33/40 = 0.825` (`61,720 < 61,776`),
 `292/351 (~0.8319088)`, `2047/2457 (~0.8331298)`, `5/6 (~0.8333333)`,
 `2021/2418 (~0.8358147)`, `983/1170 (~0.8402)`, `232/273 (~0.8498)`,
 Wouter van Doorn's elementary bound `25/28 (~0.8929)`, the `17/20 (0.85)`
-benchmark (`FC#11078`), and `hexagonmath.org`'s unformalized `(2^4, 3^3, 5^2)`
-bound `163/195 (~0.8358974)`. The full Erdos #301 question
+benchmark (`FC#11078`), and `hexagonmath.org`'s six-kernel Lean 4 formalization
+of `17/20 = 0.85` (distinct from its unformalized `(2^4, 3^3, 5^2)` bound
+`163/195 (~0.8358974)`). The full Erdos #301 question
 (`f(N) = (1/2 + o(1))N`) remains open.
 
 ## Verification
@@ -123,6 +134,7 @@ lean -DautoImplicit=false Erdos301Box632.lean
 lean -DautoImplicit=false Erdos301Box632Full.lean
 lean -DautoImplicit=false Erdos301Box542.lean
 lean -DautoImplicit=false Erdos301Box4322.lean
+lean -DautoImplicit=false Erdos301Box4322Full.lean
 lean -j1 -DElab.async=false -DautoImplicit=false Erdos301Hybrid.lean
 shasum -a 256 -c SHA256SUMS.txt
 ```

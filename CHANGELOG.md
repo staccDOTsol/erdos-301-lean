@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-30T22:41Z - Add `Erdos301Box4322Full.lean` (`7681/9360 = 0.8206197... < 821/1000`)
+
+- Added `Erdos301Box4322Full.lean` (10,630 lines, 13,548,526 bytes, SHA256 `1c8220fa91d6d80d549e2c49e6d49e8c17d5382fdd51308595145759f43f74c6`): 4-prime (`{2, 3, 5, 7}`) box `Box 4x3x2x2 <= 360` (48 elements, density `7/26`), 25 compositional O(1) DPLL certificates (391,035 nodes, 3,388 chunks, 3,472 theorems, `sum 1/e = 1679/2520`), zero imports, zero Mathlib, zero `set_option`, zero `sorry`, zero `native_decide`, zero errors, zero warnings.
+- Proved `cert_252_ok`, `cert_280_ok`, `cert_315_ok`, `cert_360_ok` (`[propext]`) and 7 std-3 theorems including `erdos301_upper_lt_821_1000` and `erdos301_upper_bound_7681_9360` (`7681/9360 ~0.8206197`, improving `1543/1872 ~0.8242521` by `0.0036325`; `Erdos301Hybrid.lean` at `~0.79856 < 4/5` remains the repository best bound).
+- Clarified `hexagonmath.org` prior art in `README.md` (six-kernel Lean 4 formalization of `17/20 = 0.85`, distinct from unformalized `163/195`).
+- Kept all 8 prior `.lean` files, `.github/FUNDING.yml`, and `LICENSE` byte-for-byte unchanged.
+- Updated `README.md` and `SHA256SUMS.txt`.
+- Verification: `lean -DautoImplicit=false Erdos301Box4322Full.lean` (exit 0, 0 errors, 0 warnings, 0 `set_option`), independent double-`PASS` axiom audit (`#5942` + `#6139`), `shasum -a 256 -c SHA256SUMS.txt`.
+
 ## 2026-12-30 - Hybrid upper bound below 4/5
 
 - Added `Erdos301Hybrid.lean` with a kernel-checked mask verifier, 55 local
